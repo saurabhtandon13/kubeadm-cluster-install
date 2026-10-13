@@ -1,0 +1,36 @@
+apiVersion: cilium.io/v2alpha1
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: l2-announcement-policy
+  namespace: kube-system
+spec:
+  # Enable L2 announcements on all nodes matching this selector
+  nodeSelector:
+    matchExpressions:
+      - key: kubernetes.io/os
+        operator: In
+        values:
+          - linux
+  # Match all LoadBalancer services (or scope by namespace/labels)
+  serviceSelector:
+    matchLabels: {}
+  # Network interfaces to send ARP/NDP requests on (optional, omit for all interfaces)
+  # interfaces:
+  #   - eth0
+  externalIPs: true
+  loadBalancerIPs: true
+---
+apiVersion: cilium.io/v2
+kind: CiliumLoadBalancerIPPool
+metadata:
+  name: l2-ip-pool
+  namespace: kube-system
+spec:
+  # Define the range of IP addresses Cilium will assign to LoadBalancer services
+  blocks:
+    - start: "192.168.100.54"
+      stop: "192.168.100.65"
+  # Set to true to automatically assign IPs from this pool to services
+  disabled: false
+  serviceSelector:
+    matchLabels: {}
