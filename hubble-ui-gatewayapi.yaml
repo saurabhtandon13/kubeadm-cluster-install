@@ -16,7 +16,6 @@ metadata:
     app.kubernetes.io/managed-by: platform-team
 spec:
   selfSigned: {}
-
 ---
 # ---------------------------------------------------------------------------
 # cloudapps-selfsigned-cert
@@ -38,20 +37,16 @@ spec:
   commonName: "*.cloudapps.vkslab.internal"
   dnsNames:
     - "*.cloudapps.vkslab.internal"
-
   duration: 8760h     # 365d
   renewBefore: 240h   # 10d
-
   privateKey:
     algorithm: ECDSA
     size: 256
     rotationPolicy: Always
-
   usages:
     - server auth
     - digital signature
     - key encipherment
-
   issuerRef:
     name: cloudapps-selfsigned-issuer
     kind: Issuer
@@ -75,9 +70,8 @@ metadata:
 spec:
   # NOTE: confirm this matches your installed GatewayClass name.
   # Cilium's default GatewayClass is "cilium" unless you've created
-  # a custom one named "cilium-gateway".
-  gatewayClassName: cilium-gateway
-
+  # a custom one named "cilium".
+  gatewayClassName: cilium
   listeners:
     - name: https
       port: 443
@@ -113,7 +107,6 @@ spec:
 
   hostnames:
     - hubble.cloudapps.vkslab.internal
-
   rules:
     - matches:
         - path:
